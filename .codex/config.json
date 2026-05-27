@@ -1,0 +1,53 @@
+{
+  "version": "2.0",
+  "metadata": {
+    "name": "KPSS Önlisans Agent Kit",
+    "description": "KPSS Önlisans mobil uygulaması için LLM kontrol ve rehberlik sistemi",
+    "author": "KPSS Dev Team",
+    "version": "1.0.0"
+  },
+  "agents": {
+    "paths": [".agent/agents"],
+    "loadOnStartup": true
+  },
+  "skills": {
+    "paths": [".agent/skills"],
+    "triggerOnKeywords": {
+      "project-context-primer": ["oturum", "yeni", "başla", "context", "proje"],
+      "code-review": ["commit", "review", "kod incele", "hata kontrol"],
+      "writing-plans": ["plan", "implementasyon", "görev", "adımlar"],
+      "verification-before-completion": ["doğrula", "test", "kontrol", "verify"],
+      "kpss-step-tracker": ["adım", "step", "33", "sıra"],
+      "knowledge-base-update": ["kaydet", "bilgi", "hatırla", "öğren"]
+    }
+  },
+  "hooks": {
+    "sessionStart": {
+      "autoTrigger": true,
+      "skill": "project-context-primer",
+      "description": "Her oturum başında proje bağlamını yükler"
+    },
+    "preCommit": {
+      "autoTrigger": true,
+      "skill": "code-review",
+      "description": "Commit öncesi zorunlu kod inceleme"
+    },
+    "taskCompletion": {
+      "autoTrigger": true,
+      "skill": "verification-before-completion",
+      "description": "Görev tamamlanmadan önce doğrulama"
+    }
+  },
+  "kpss": {
+    "projectId": "kpss-onlisans-v2",
+    "totalSteps": 33,
+    "currentStep": 1,
+    "stepFile": ".agent/CURRENT_TASK.md",
+    "planFile": "user_input_files/Kpss-onlisansv2.txt"
+  },
+  "validation": {
+    "enforceStepTracking": true,
+    "allowStepSkipping": false,
+    "requireVerificationBeforeProceed": true
+  }
+}

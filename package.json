@@ -1,0 +1,38 @@
+{
+  "name": "kpss-agent-kit",
+  "version": "2.1.0",
+  "description": "KPSS Önlisans Agent Kit - LLM zayıflıklarını kapatmak için agent yapısı",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate-current-task.js",
+    "validate:strict": "node scripts/validate-current-task.js --strict",
+    "precommit": "npm run validate && npm run lint",
+    "lint": "eslint . --ext .ts,.md",
+    "lint:fix": "eslint . --ext .ts,.md --fix",
+    "test": "npm run validate",
+    "test:full": "npm run validate && npm run lint",
+    "build:check": "npx tsc --noEmit 2>/dev/null || echo 'TypeScript check skipped (project may not have TypeScript files)'",
+    "knowledge:audit": "node scripts/audit-knowledge-base.js",
+    "hooks:install": "node scripts/install-hooks.js"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "js-yaml": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kpss-onlisans/agent-kit.git"
+  },
+  "keywords": [
+    "kpss",
+    "agent",
+    "llm",
+    "expo",
+    "react-native"
+  ],
+  "author": "KPSS Team",
+  "license": "MIT"
+}

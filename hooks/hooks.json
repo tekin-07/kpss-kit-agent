@@ -1,0 +1,162 @@
+{
+  "hooks": {
+    "sessionStart": [
+      {
+        "matcher": "start|new|begin|load|context",
+        "hooks": [
+          {
+            "type": "skill",
+            "skill": "project-context-primer",
+            "async": false
+          }
+        ]
+      }
+    ],
+    "preCommit": [
+      {
+        "matcher": "commit|push|save",
+        "hooks": [
+          {
+            "type": "skill",
+            "skill": "code-review",
+            "async": false
+          }
+        ]
+      }
+    ],
+    "taskComplete": [
+      {
+        "matcher": "done|complete|finish|bitiş",
+        "hooks": [
+          {
+            "type": "skill",
+            "skill": "verification-before-completion",
+            "async": false
+          }
+        ]
+      }
+    ],
+    "stepChange": [
+      {
+        "matcher": "adım|step|next|sıradaki",
+        "hooks": [
+          {
+            "type": "skill",
+            "skill": "kpss-step-tracker",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "planning": [
+      {
+        "matcher": "plan|planlama|yap|oluştur",
+        "hooks": [
+          {
+            "type": "skill",
+            "skill": "writing-plans",
+            "async": false
+          }
+        ]
+      }
+    ],
+    "dependencyAdd": [
+      {
+        "matcher": "install|npm|yarn|pnpm|npm i",
+        "hooks": [
+          {
+            "type": "skill",
+            "skill": "dependency-audit",
+            "async": false
+          }
+        ]
+      }
+    ],
+    "error": [
+      {
+        "matcher": "error|hata|bug|crash|çök",
+        "hooks": [
+          {
+            "type": "skill",
+            "skill": "incident-response",
+            "async": false
+          }
+        ]
+      }
+    ],
+    "brainstorm": [
+      {
+        "matcher": "fikir|brainstorm|ne dersin|düşün",
+        "hooks": [
+          {
+            "type": "skill",
+            "skill": "brainstorming",
+            "async": true
+          }
+        ]
+      }
+    ]
+  },
+  "autoTriggers": {
+    "projectContext": true,
+    "codeReview": true,
+    "verification": true,
+    "stepTracking": true,
+    "dependencyAudit": true,
+    "incidentResponse": true,
+    "brainstorming": false
+  },
+  "kpssHooks": {
+    "stepEnforcement": {
+      "enabled": true,
+      "description": "33 adımlı planı takip etmeyi zorunlu kılar",
+      "allowSkip": false
+    },
+    "verifyOnStepChange": {
+      "enabled": true,
+      "description": "Her adım geçişinde [VERIFY] kontrollerini zorla"
+    },
+    "mobileDesignValidation": {
+      "enabled": true,
+      "description": "Mobil UI için touch target, thumb zone, platform uyumu kontrolü"
+    },
+    "perfCheckOnList": {
+      "enabled": true,
+      "description": "FlatList/ScrollView kullanımında performans kontrolleri"
+    }
+  },
+  "slashCommands": {
+    "/start": "project-context-primer",
+    "/plan": "writing-plans",
+    "/build": "incremental-implementation",
+    "/test": "verification-before-completion",
+    "/review": "code-review",
+    "/verify": "verification-before-completion",
+    "/ship": "shipping-and-launch",
+    "/brainstorm": "brainstorming",
+    "/enhance": "prompt-enhancer",
+    "/audit": "dependency-audit",
+    "/incident": "incident-response",
+    "/finish": "finishing-development-branch"
+  },
+  "developmentLifecycle": {
+    "stages": ["DEFINE", "PLAN", "BUILD", "VERIFY", "REVIEW", "SHIP"],
+    "enforceOrder": true,
+    "allowSkip": false
+  },
+  "piCLI": {
+    "enabled": true,
+    "autoTrigger": true,
+    "skillPath": ".agent/skills",
+    "configFile": "pi.json",
+    "33StepMode": {
+      "enabled": true,
+      "autoStepTrigger": true,
+      "stepKeywords": [
+        "adım", "step", "1.", "2.", "3.", "4.", "5.",
+        "birinci", "ikinci", "üçüncü", "dördüncü", "beşinci",
+        "sıradaki", "sonraki", "devam"
+      ]
+    }
+  }
+}

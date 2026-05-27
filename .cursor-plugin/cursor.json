@@ -1,0 +1,26 @@
+{
+  "cursorrules": [
+    {
+      "file": ".cursor/rules/project-context-primer.md",
+      "description": "Oturum başı bağlam yükleme"
+    },
+    {
+      "file": ".cursor/rules/code-review.md",
+      "description": "Kod inceleme kuralları"
+    },
+    {
+      "file": ".cursor/rules/kpss-steps.md",
+      "description": "33 adımlı plan takibi"
+    }
+  ],
+  "agents": {
+    "kpss-developer": {
+      "description": "KPSS projesi için özelleştirilmiş geliştirici asistanı",
+      "instructions": "AGENTS.md ve skills/ klasöründeki kuralları takip et"
+    }
+  },
+  "autoTrigger": {
+    "sessionStart": "project-context-primer",
+    "preCommit": "code-review"
+  }
+}
